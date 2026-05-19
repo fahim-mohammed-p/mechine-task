@@ -1,0 +1,90 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm border-0 mb-4">
+    <form method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label fw-bold">From Date</label>
+            <input type="date" name="from_date" class="form-control" value="{{ from_date }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">To Date</label>
+            <input type="date" name="to_date" class="form-control" value="{{ to_date }}">
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100 fw-bold">Filter</button>
+            <a href="{% url 'exportpdf' %}?from_date={{ from_date }}&to_date={{ to_date }}" class="btn btn-success w-100 fw-bold">Export PDF</a>
+        </div>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="p-3">Date</th>
+                    <th class="p-3">Category</th>
+                    <th class="p-3">Amount</th>
+                    <th class="p-3">Contact Name</th>
+                    <th class="p-3">Mobile</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3 text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for eq in enquiries %}
+                    <tr>
+                        <td class="p-3">{{ eq.enquiry_date }}</td>
+                        <td class="p-3"><span class="badge bg-secondary">{{ eq.category.name }}</span></td>
+                        <td class="p-3 fw-bold text-success">Rs.{{ eq.amount }}</td>
+                        <td class="p-3">{{ eq.name }}</td>
+                        <td class="p-3">{{ eq.mobile }}</td>
+                        <td class="p-3">
+                            <span class="badge {% if eq.status == 'Contacted' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                {{ eq.status }}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center">
+                            <button class="btn btn-sm btn-outline-dark me-1" data-bs-toggle="modal" data-bs-target="#statusModal{{ eq.id }}">Update</button>
+                            <a href="{% url 'individualreport' eq.id %}" class="btn btn-sm btn-info text-white">View Report</a>
+                        </td>
+                    </tr>
+
+                    <div class="modal fade" id="statusModal{{ eq.id }}" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <form action="{% url 'updatestatus' eq.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <div class="modal-header bg-dark text-white">
+                                        <h5 class="modal-title">Update Status: {{ eq.name }}</h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Status</label>
+                                            <select name="status" class="form-select">
+                                                <option value="Not Contacted" {% if eq.status == 'Not Contacted' %}selected{% endif %}>Not Contacted</option>
+                                                <option value="Contacted" {% if eq.status == 'Contacted' %}selected{% endif %}>Contacted</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Remark</label>
+                                            <textarea name="remark" class="form-control" rows="3">{{ eq.remark }}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <tr><td colspan="7" class="text-center py-4 text-muted">No records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

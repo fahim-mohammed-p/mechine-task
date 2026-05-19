@@ -1,0 +1,159 @@
+/* Premium Smooth Gradient Background Wrapper */
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card Styling with Soft Shadow & Rounded Corners */
+.custom-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 2.5rem !important;
+}
+
+/* Card Hover Effect */
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Stylish Input Fields */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 16px;
+    border: 2px solid #eef2f3;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+/* Input Field Focus Effect */
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+    background-color: #fff;
+}
+
+/* Premium Gradient Button */
+.btn-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(135deg, #0a58ca 0%, #084298 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}
+
+.brand-title {
+    color: #212529;
+    letter-spacing: -0.5px;
+}
+
+/* ഇന്റർനെറ്റ് ഇല്ലെങ്കിലും ഫോണ്ട് തകരാതിരിക്കാൻ ആഗോളമായി മാറ്റുന്നു */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+}
+
+/* ബൂട്ട്സ്ട്രാപ്പ് ഇല്ലെങ്കിലും കാർഡ് സ്ക്രീനിന്റെ നടുക്ക് വരാൻ വേണ്ടി */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 20px;
+}
+
+/* കാർഡിന്റെ വീതിയും ഡിസൈനും പൂർണ്ണമായി ഇതിൽ നിർബന്ധമാക്കുന്നു */
+.custom-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px; /* ഇതോടെ ബോക്സ് കൃത്യമായ സൈസ് ആയിക്കോളും */
+    padding: 2.5rem;
+    box-sizing: border-box;
+}
+
+.brand-title {
+    text-align: center;
+    color: #212529;
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* ഫോം ലേബലുകൾ കൃത്യമായി ഇൻപുട്ടിന്റെ മുകളിൽ വരാൻ */
+.mb-3, .mb-2 {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+/* ഇൻപുട്ട് ഫീൽഡ് സ്റ്റൈലിങ് */
+.form-control {
+    width: 100%;
+    border-radius: 8px;
+    padding: 12px 16px;
+    border: 2px solid #eef2f3;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+/* ബട്ടൺ ഡിസൈൻ */
+.btn-gradient {
+    width: 100%;
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(135deg, #0a58ca 0%, #084298 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}
+
+/* എറർ മെസ്സേജ് വന്നാൽ കാണിക്കാൻ */
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+}

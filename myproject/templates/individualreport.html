@@ -1,0 +1,25 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0 p-4">
+            <h3 class="fw-bold text-primary mb-4 text-center">Enquirer Individual Report</h3>
+            <table class="table table-bordered">
+                <tr><th class="bg-light">Enquiry Date</th><td>{{ enquiry.enquiry_date }}</td></tr>
+                <tr><th class="bg-light">Product Name</th><td class="fw-bold">{{ enquiry.product.name }}</td></tr>
+                <tr><th class="bg-light">Category</th><td>{{ enquiry.category.name }}</td></tr>
+                <tr><th class="bg-light">Total Amount</th><td class="text-success fw-bold">Rs.{{ enquiry.amount }}</td></tr>
+                <tr><th class="bg-light">Contact Person</th><td>{{ enquiry.name }}</td></tr>
+                <tr><th class="bg-light">Mobile</th><td>{{ enquiry.mobile }}</td></tr>
+                <tr><th class="bg-light">Quantity</th><td>{{ enquiry.quantity }}</td></tr>
+                <tr><th class="bg-light">Address</th><td>{{ enquiry.address }}</td></tr>
+                <tr><th class="bg-light">Current Status</th><td><span class="badge bg-dark">{{ enquiry.status }}</span></td></tr>
+                <tr><th class="bg-light">Admin Remarks</th><td>{{ enquiry.remark|default:"No remarks written yet." }}</td></tr>
+            </table>
+            <div class="text-center mt-3">
+                <a href="{% url 'admindash' %}" class="btn btn-secondary px-4">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
